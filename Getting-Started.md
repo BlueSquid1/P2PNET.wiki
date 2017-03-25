@@ -1,7 +1,4 @@
-##Getting Started
-
-
-###Start Listening
+### Start Listening
 ```c#
 int portNum = 8080;
 TransportManager transMgr = new TransportManager(portNum);
@@ -13,21 +10,21 @@ transMgr.MsgReceived += (object sender, MsgReceivedEventArgs e) =>
 };
 await transMgr.StartAsync();
 ```
-###Send UDP message
+### Send UDP message
 ```c#
 byte[] msgBits = Encoding.ASCII.GetBytes("Hello World");
 string targetIP = "255.255.255.255"; //broadcast on local network
 await transMgr.SendAsyncUDP(targetIP, msgBits);
 ```
 
-###Send TCP message
+### Send TCP message
 ```c#
 byte[] msgBits = Encoding.ASCII.GetBytes("Hello World");
 string targetIP = "xxxx.xxxx.xxxx.xxxx"; //replace with a valid ip address
 await transMgr.SendAsyncTCP(targetIP, msgBits);
 ```
 
-###Discover Other Peers
+### Discover Other Peers
 The above examples assume you already know the local ip address of the other peers. 
 A UDP broadcast can be used to make a peer visible by other listening peers.
 ```c#
@@ -47,7 +44,7 @@ byte[] broadcastMsg = Encoding.ASCII.GetBytes("Hello everyone.");
 await transMgr.SendBroadcastAsyncUDP(broadcastMsg);
 ```
 
-###Send Object
+### Send Object
 ```c#
 public class Dog
 {
